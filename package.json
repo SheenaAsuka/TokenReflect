@@ -1,0 +1,122 @@
+{
+  "name": "dsh-token-reflect",
+  "version": "0.1.0-beta.1",
+  "description": "TokenReflect · 今日小时图、分来源费用、官方参考价与消耗日历",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./locale/en.json": "./locale/en.json",
+    "./locale/zh.json": "./locale/zh.json",
+    "./locale/zh-CN.json": "./locale/zh-CN.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "README.md",
+    "README-zh.md",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "sidebar",
+    "usage",
+    "balance",
+    "tokens",
+    "dsh-plugin",
+    "tokenreflect",
+    "usage-tracker"
+  ],
+  "engines": {
+    "node": ">=24",
+    "dsh": "0.3.0-rc.2"
+  },
+  "scripts": {
+    "test": "node --test test/usage-history.test.mjs test/usage-service.test.mjs test/desktop.test.mjs test/client-boot.test.mjs test/sources.test.mjs test/pricing.test.mjs",
+    "test:client-boot": "node test/client-boot.test.mjs",
+    "test:standalone": "node --expose-internals test/standalone.test.mjs",
+    "verify": "node scripts/verify-install.mjs",
+    "pack:local": "node scripts/pack.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SheenaAsuka/TokenReflect.git"
+  },
+  "homepage": "https://github.com/SheenaAsuka/TokenReflect#readme",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-react"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0",
+    "@deepseek-ai/dsh-client-connection": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-credentials": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-deepseek-account": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-sidebar": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-layout": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-react": "0.3.0-rc.2",
+    "react": "^19.0.0"
+  },
+  "private": true,
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-connection": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-credentials": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-deepseek-account": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-sidebar": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-primitives": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-slots": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-locale": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-layout": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-react": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "icon": "./icon.svg",
+  "bugs": {
+    "url": "https://github.com/SheenaAsuka/TokenReflect/issues"
+  }
+}

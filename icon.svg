@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="TokenReflect">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#253f8d"/>
+      <stop offset="1" stop-color="#111d48"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#6bf1e0"/>
+      <stop offset="1" stop-color="#4f8ffc"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="23" fill="url(#night)"/>
+  <path d="M20 45V34q0-5 5-5t5 5v11zm15 0V21q0-5 5-5t5 5v24zm16 0V31q0-5 5-5t5 5v14zm15 0V24q0-5 5-5t5 5v21z" fill="#f8fbff"/>
+  <path d="M20 51h10v6q0 5-5 5t-5-5zm15 0h10v20q0 5-5 5t-5-5zm16 0h10v9q0 5-5 5t-5-5zm15 0h10v14q0 5-5 5t-5-5z" fill="url(#water)"/>
+</svg>

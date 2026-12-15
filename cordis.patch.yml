@@ -1,0 +1,5 @@
+# Mounted through the profile's bundle list. Both carriers use Connection.
+- insert:
+    - id: dsh-token-reflect
+      name: dsh-token-reflect
+      inject: [connection]
