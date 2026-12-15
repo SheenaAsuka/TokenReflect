@@ -1,56 +1,69 @@
-<p align="center"><img src="icon.svg" width="80" height="80" alt="TokenReflect"></p>
+<p align="center"><img src="icon.svg" width="68" height="68" alt=""></p>
 
-# TokenReflect
+<h1 align="center">TokenReflect</h1>
 
-**DeepSeek Harness 的本地用量与费用面板**
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
-在 DSH 里查看今天哪个时段用量最高、各个模型用了多少 Token，以及按不同 API 费率估算的费用。支持在同一会话中切换来源。
+<p align="center">在 DeepSeek Harness 里分开看个人和公用 API 的 Token 用量与费用。</p>
 
-**v0.1.0-beta.1 公开试用版**　适配 Windows 桌面版 DeepSeek Harness `0.3.0-rc.2`，主要界面为中文。其他 DSH 版本尚未验证，安装时会检查宿主版本。
+<p align="center"><a href="https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.1/dsh-token-reflect-0.1.0-beta.1.zip"><strong>下载 Windows ZIP</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.1">发布说明</a> · <a href="README-zh.md">使用与开发指南</a> · <a href="https://github.com/SheenaAsuka/TokenReflect/issues">反馈问题</a></p>
 
-[下载试用版](https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.1) · [中文使用与开发指南](README-zh.md) · [上游项目](https://github.com/lurejewel/dsh-usage-plugin) · [MIT 许可证](LICENSE)
+**v0.1.0-beta.1** 已在 Windows 桌面版 DSH `0.3.0-rc.2` 上验证。安装时会检查宿主版本，其他版本尚未验证。插件界面以中文为主。
+
+## 今天哪个小时用得最多？
+
+在「用量总览」选「今天」，蓝色代表个人账户，绿色代表示例中的公用 API。点任意一根柱子，就能看到这一小时的总调用次数和各来源的用量。即使在同一会话里切换 API，只要日志记录了不同的提供商标识，TokenReflect 就能分别统计。
+
+![今日用量按来源堆叠，15 点到 16 点达到高峰，个人和公用 API 合计使用 251,280 Token](docs/screenshots/today.png)
+
+**图里的公用 API 免费，为什么还有 ¥1.00？** 这是按模型官方价估算的参考费用。个人账户预计花费 ¥3.08，公用 API 预计花费 ¥0，所以当天的**预计支出为 ¥3.08**，**参考总费用为 ¥4.08**。
+
+> 所有截图均来自隔离运行的插件，使用虚构来源和合成记录。截图中的用量、费用和自定义单价仅用于演示。
 
 ## 安装
 
-1. 在 [GitHub Releases](https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.1) 的 Assets 中下载 **`dsh-token-reflect-0.1.0-beta.1.zip`**，解压到一个新的固定目录。也可使用内容相同的 `.tgz`。
-2. 打开「插件 → 添加插件」，填入解压得到的 **`package` 文件夹绝对路径**。该文件夹中应直接包含 `package.json`、`cordis.patch.yml`、`lib` 和 `locale`。
-3. 确认包名 `dsh-token-reflect`、版本 `0.1.0-beta.1`。已有同名插件时请先停用旧版。启用后从侧栏打开「TokenReflect」，按桌面提示决定是否重启。
+1. [下载 ZIP](https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.1/dsh-token-reflect-0.1.0-beta.1.zip)，解压到一个新的固定目录。也可在[发布页](https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.1)下载内容相同的 TGZ 和 SHA-256 校验文件。
+2. 在 DSH 打开「插件 → 添加插件」，粘贴解压后 **`package` 文件夹的完整路径**，例如 `D:\Plugins\TokenReflect\package`。这个目录里应直接包含 `package.json`、`cordis.patch.yml`、`lib` 和 `locale`。
+3. 核对包名 `dsh-token-reflect` 和版本 `0.1.0-beta.1`。如已启用同名旧版，请先停用。启用后如有提示，请重启 DSH。然后从侧栏打开 **TokenReflect**。
 
-本试用版通过 GitHub 分发。请使用解压后的文件夹路径，不要只填写包名。安装不需要 npm、编译或配置 API 密钥。使用 GitHub 自动生成的 Source code 压缩包时，选择解压后含 `package.json` 的源码根目录。
+安装无需 npm、编译或 API 密钥。使用源码时选择含 `package.json` 的仓库根目录。插件能直接统计已有的本机历史。其他用量插件的别名、分组和费率需要在「来源与费率」中重新设置。
 
-### 从其他用量插件切换
+## 从一周趋势查到某一天
 
-TokenReflect 拥有独立的插件 ID、接口和设置。它可以直接统计已有的 DSH 本机日志，无需迁移会话。旧插件保存的分组、别名和费率不会自动导入。首次使用请打开「来源与费率」核对设置。
+选「7 天 → 模型明细」，可以按模型和来源对比输入、缓存、输出和费用。下图中，公用 API 占这 7 天用量的 **56.4%**，预计支出为 **¥0.00**。点击某天的柱子，可直接打开那一天的日历明细。
 
-## 三个常用操作
+![近 7 天的每日用量与模型明细，公用 API 处理了 389 万 Token，个人账户处理了 302 万 Token](docs/screenshots/week.png)
 
-| 想知道什么 | 在哪里查看 |
+「消耗日历」可以在 **Token 用量、参考费用、预计支出** 之间切换。颜色越深，所选指标越高。点 11 月 27 日能查看当天 69 次调用的模型明细，再点一次回到整月。
+
+![11 月消耗日历选中 27 日，下面显示个人账户和公用 API 的调用次数、缓存读取量和两种费用](docs/screenshots/calendar.png)
+
+## 给不同 API 设置费率
+
+先通过目标来源完成一次调用，再打开「来源与费率」。桌面登录账号和 DeepSeek 官方 API 默认归入「个人」。新发现的第三方来源默认归入「其他」，显示「待定价」。
+
+- **免费网关**　选中尚未配置费率的来源，点「设为公用免费来源」。从首条可识别记录起，该来源的所有模型按零价估算支出，仍保留用量和可计算的官方参考费用。
+- **付费网关**　保存名称与分组，选择模型、生效日期和「自定义固定费率」，按每百万 Token 填写四项单价，再点「保存费率」。模型专属规则优先于来源默认规则。
+
+下图演示如何让公用 API 从 12 月 1 日起仅对 Flash 采用新费率。保存后，11 月的记录仍按原来的免费规则计算。
+
+![虚构来源 demo-shared 的费率编辑器，为 Flash 设置生效日期、币种、未命中输入、缓存读取、缓存写入和输出单价](docs/screenshots/pricing.png)
+
+| 金额 | 计算方式 |
 | --- | --- |
-| 今天哪个小时用得最多 | 在「用量总览」选「今天」，点选 24 小时堆叠柱查看各来源的 Token 和调用次数。 |
-| 哪个模型或来源产生了费用 | 选择日期范围与来源，切换「模型明细」和「来源明细」。 |
-| 哪几天用量集中 | 在「消耗日历」切换 Token、参考费用、预计支出。点日期查看当天的模型明细。 |
+| 预计支出 | 按各来源和模型的设定费率合计，包含「其他」组中已定价的调用。 |
+| 参考总费用 | 个人账户费用加上公用账户按模型官方价估算的费用。「其他」组单列。 |
 
-## 配置个人或公用 API
+内置价目快照核对于 2026-12-15，涵盖部分 [DeepSeek 模型](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)和 [MiniMax M4 系列](https://platform.minimax.cn/docs/pricing/overview)。日界和峰谷时段按北京时间计算，人民币和美元分开汇总。待定价的调用仍计入用量，金额只含已定价部分。实际扣款以服务商账单为准。
 
-先在 DSH 中使用相应来源，让本机日志里有可识别的用量记录，再打开「来源与费率」。
+## 数据与隐私
 
-- 桌面登录账号和 DeepSeek 官方 API 默认归入个人组。已识别的 Flash、V4 Pro 模型按[官方峰谷价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)估算。
-- 第三方网关默认显示为「其他 · 待定价」。如果单位提供免费服务，选择该来源并点「设为公用免费来源」，从首条可识别记录开始按零价计算。付费来源可以按模型和生效日期配置自己的费率。
-- **参考总费用 = 个人账户费用 + 公用账户官方参考费用**。公用组的 DeepSeek 和 [MiniMax M4](https://platform.minimax.cn/docs/pricing/overview) 按已收录的中国区公开价格估算。其他组单列。
-- **预计支出**根据所有选中来源各自的费率汇总。举例来说，个人费用 ¥5、免费网关的官方参考费用 ¥12，则参考总费用是 ¥17，预计支出是 ¥5。
+- 插件在本机读取 DSH 的 JSONL 和 Zstandard 会话日志，不向项目作者发送日志、密钥或遥测数据。不同设备的历史不会自动合并。共用同一个提供商标识的多把密钥无法区分。
+- 默认只统计本机用量。点击「查询 DeepSeek 余额」后，插件会联系 DeepSeek，本次打开期间刷新也会查询余额。未登录时可能使用宿主的 `DEEPSEEK_API_KEY`。如果这个变量存放第三方凭据，请勿使用余额查询。
+- [反馈问题](https://github.com/SheenaAsuka/TokenReflect/issues)时，请附系统、DSH 和插件版本、复现步骤与脱敏报错。分享截图前请遮住账户、余额、来源标识、密钥和网关地址，避免上传原始会话。
 
-两种金额均为本机日志估算。价格快照核对日期为 2026-12-15，用量日界和峰谷时段采用北京时间。人民币和美元分别汇总，实际扣款以平台账单为准。
+## 开发与致谢
 
-## 本地数据与反馈
+[使用与开发指南](README-zh.md)包含计费细节、统计范围、Node.js 24 离线测试和打包步骤。TokenReflect 基于 [lurejewel/dsh-usage-plugin](https://github.com/lurejewel/dsh-usage-plugin) 开发，由社区独立维护，保留原始 [MIT 许可证](LICENSE)。
 
-插件在本机读取 DSH 会话日志并提取用量，默认查看统计不会发起外部余额请求。点击「查询 DeepSeek 余额」会联系 DeepSeek，未登录时可能使用宿主配置的 `DEEPSEEK_API_KEY`。仅当该密钥确实用于官方服务时才使用这个功能。插件不向作者发送日志、密钥或遥测数据。
-
-目前支持本机 JSONL 与 Zstandard 会话。来源按 Provider ID 区分，无法拆分共用同一标识的多把密钥。不同机器的历史不会自动合并。
-
-欢迎在 [GitHub Issues](https://github.com/SheenaAsuka/TokenReflect/issues) 反馈。报告兼容性问题时，请提供 DSH 版本、插件版本、系统、复现步骤和经脱敏的报错。请勿附原始会话、密钥、内部网关地址或含账户信息的截图。
-
-## About TokenReflect
-
-This community beta targets **DeepSeek Harness Desktop 0.3.0-rc.2 on Windows**. Download the release ZIP, extract it, and select the absolute path of the `package` directory in the plugin manager. Open **TokenReflect** in the sidebar. Most dashboard labels are in Chinese. Usage is computed locally. Balance checks are opt-in.
-
-Based on [lurejewel/dsh-usage-plugin](https://github.com/lurejewel/dsh-usage-plugin) under the [MIT license](LICENSE). TokenReflect is an independently maintained derivative with its own package identity and release cycle. The full source includes offline integration tests and packaging scripts for Node.js 24.
+[English](README.en.md) · [返回顶部](#tokenreflect)
