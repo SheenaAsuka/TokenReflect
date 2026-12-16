@@ -268,3 +268,173 @@ test('TokenReflect keeps its preferences and CSS isolated from other plugins',()
   assert.ok(src.includes('/api/dsh-token-reflect/stats?'));
   assert.doesNotMatch(src,/\.(?:du|dshu)-[a-z]/);
 });
+
+const exampleKimi = {...row,provider:pub,model:'Kimi-K3.1-Pro-HighSpeed',date:'2026-12-17',
+  cacheWrite:1000000,tokens:4000000};
+const freeExample=sharedCfg;
+test('Kimi normalizes supported IDs but never silently prices unknown suffixes',()=>{
+  for (const name of [exampleKimi.model,'moonshotai/kimi-k3.1-pro-highspeed','Kimi 3.1 Pro Highspeed','Kimi K3.1 Pro High Speed']) {
+    const stats=total([{...exampleKimi,model:name}],freeExample);
+    assert.equal(costStr(stats),'¥0.00');
+    assert.equal(costStr(stats.reference),'¥189.30');
+    assert.equal(heatMetric(stats,'ref-CNY'),189.3);
+  }
+  assert.equal(costStr(total([{...exampleKimi,model:'kimi-k3.1-pro'}],freeExample).reference),'¥95.30');
+  assert.equal(costStr(total([{...exampleKimi,model:'kimi-k3.1-pro-highspeed-test'}],freeExample).reference),'待定价');
+  assert.equal(costStr(total([{...exampleKimi,model:'kimi-k2.6'}],freeExample).reference),'待定价');
+  assert.equal(costStr(total([row,exampleKimi],freeExample).reference),'¥194.32');
+});
+test('official updates affect estimates by date without overriding the shared free rule',()=>{
+  const {mergeBook}=client.usage;
+  const old={entries:[],checkedAt:0,failed:[]};
+  const observed=Date.parse('2026-12-17T16:01:00Z');
+  const next=mergeBook(old,{checkedAt:observed,vendors:{kimi:[
+    {id:'kimi-k3.1-pro-highspeed',prices:[30,2,30,140],hourWrite:60},
+    {id:'kimi-k3.2-pro',prices:[14,1,14,70],hourWrite:28}]}});
+  assert.equal(old.entries.length,0);
+  assert.equal(next.entries[0].from,'2026-12-18');
+  const cfg={...freeExample,book:next};
+  assert.equal(costStr(total([exampleKimi],cfg).reference),'¥189.30');
+  const tomorrow={...exampleKimi,date:'2026-12-18'};
+  assert.equal(costStr(total([tomorrow],cfg).reference),'¥202.00');
+  assert.equal(costStr(total([tomorrow],cfg)),'¥0.00');
+  assert.equal(costStr(total([{...tomorrow,model:'kimi-k3.2-pro'}],cfg).reference),'¥99.00');
+  const rule={provider:pub,model:tomorrow.model,from:tomorrow.date,mode:'official',currency:'CNY'};
+  assert.equal(costStr(total([tomorrow],{...cfg,rates:[rule]})),'¥202.00');
+  const manual={...cfg,rates:[{...rule,mode:'custom',prices:[1,1,1,1]}]};
+  assert.equal(costStr(total([tomorrow],manual)),'¥4.00');
+  assert.equal(costStr(total([tomorrow],manual).reference),'¥202.00');
+  const failed=mergeBook(next,{checkedAt:observed+86400000,vendors:{kimi:[{id:'kimi-k3.1-pro-highspeed',prices:[null]}]}});
+  assert.deepEqual(failed.entries,next.entries);
+  assert.ok(failed.failed.includes('kimi'));
+});
+test('configured and used models merge without creating usage or crossing source boundaries',()=>{
+  const k=exampleKimi;
+  const directory=[k,{provider:pub,model:'not-used'},{provider:'other',model:'wrong'}];
+  const list=client.usage.detectedModels([k,k],directory,pub);
+  assert.deepEqual(list,[{model:k.model,last:k.date,configured:true},{model:'not-used',last:'',configured:true}]);
+  assert.ok(sourcesOf([],freeExample,directory).some(s=>s.id==='other'));
+  assert.equal(total([],freeExample).tokens,0);
+});
+test('the pricing tab displays Kimi rates and keeps other providers separate',()=>{
+  state.length=0;prefs.clear();
+  loadFixture();
+  state.push({usage:{activity:[exampleKimi]},balance:{ok:false},generatedAt:Date.now()});
+  function render(){pointer=0;return client.UsagePanel({t:x=>x});}
+  const tab=walk(render()).find(n=>n.type==='button'&&n.props?.children==='来源与费率');
+  tab.props.onClick();
+  const html=JSON.stringify(render());
+  for (const s of ['Kimi-K3.1-Pro-HighSpeed','自动同步官方价','136','跟随官方参考价','免费','5 分钟'])assert.ok(html.includes(s),s);
+  const pick=walk(render()).find(n=>n.props?.['aria-label']==='设置 '+exampleKimi.model);
+  pick.props.onClick();
+  assert.equal(walk(render()).find(n=>n.props?.['aria-label']==='应用范围').props.value,exampleKimi.model);
+});
+
+test('directory refresh detects a switch before first usage, with independent price sync controls',async t=>{
+  const keep=react.useEffect;
+  const originalDocument=globalThis.document;
+  const effects=[],cleanup=[],requests=[];
+  t.after(()=>{
+    cleanup.reverse().forEach(fn=>fn?.());
+    react.useEffect=keep;
+    globalThis.document=originalDocument;
+    state.length=0;prefs.clear();
+  });
+  let visible;
+  globalThis.document={hidden:false,addEventListener(){},removeEventListener(){}};
+  t.mock.method(globalThis,'setInterval',(fn,ms)=>{if(ms===30000)visible=fn;return null;});
+  const model='Kimi-K3.1-Pro-HighSpeed';
+  let active=model;
+  t.mock.method(globalThis,'fetch',async url=>{
+    requests.push(url);
+    return Response.json(url.includes('?prices=')?
+      {checkedAt:Date.now(),vendors:{kimi:[{id:'kimi-k3.1-pro-highspeed',prices:[26,1.3,26,137],hourWrite:52}]}}:
+      {models:[{model:active,provider:pub}],partial:false});
+  });
+  state.length=0;prefs.clear();
+  state.push({usage:{activity:[]},balance:{ok:false},generatedAt:Date.now()});
+  react.useEffect=(fn,deps)=>effects.push({fn,deps});
+  function render(){effects.length=0;pointer=0;return walk(client.UsagePanel({t:x=>x}));}
+  render().find(n=>n.type==='button' && n.props.children==='来源与费率').props.onClick();
+  const toggle=render().find(n=>n.props?.type==='checkbox');
+  assert.equal(toggle.props.checked,false);
+  for(const effect of effects.slice(-2))cleanup.push(effect.fn());
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.ok(visible);
+  assert.equal(requests.filter(s=>s.includes('?prices=')).length,false?1:0);
+  const buttonFor=model=>render().find(n=>n.props?.['aria-label']==='设置 '+model);
+  assert.ok(buttonFor(model));
+  if(!false){
+    toggle.props.onChange();render();
+    cleanup.push(effects.at(-1).fn());
+    await new Promise(resolve=>setImmediate(resolve));
+  }
+  assert.ok([...prefs.values()].some(s=>s.includes('137')));
+  active='kimi-k3.1-pro';
+  await visible();
+  assert.ok(buttonFor(active));
+  assert.equal(buttonFor(model),undefined);
+  assert.ok(requests.every(s=>/^\/api\/[a-z-]+\/catalog(?:\?prices=(auto|refresh))?$/.test(s)));
+});
+
+test('visible usage keeps advancing while balance is pending, then pauses on hide and stops on close',async t=>{
+  const old=react.useEffect,oldDoc=globalThis.document;
+  const effects=[],types=[],listeners=new Map();
+  let job,started=0,ended=0,release;
+  const waitForBalance=new Promise(resolve=>{release=resolve;});
+  const cleanup=[];
+  t.after(()=>{
+    cleanup.forEach(fn=>fn?.());
+    react.useEffect=old;globalThis.document=oldDoc;
+    state.length=0;prefs.clear();
+  });
+  state.length=0;prefs.clear();
+  globalThis.document={hidden:false,documentElement:{lang:'zh-CN'},
+    addEventListener:(n,fn)=>listeners.set(n,fn),removeEventListener:n=>listeners.delete(n)};
+  react.useEffect=fn=>effects.push(fn);
+  t.mock.method(globalThis,'setTimeout',(fn,ms)=>{job={fn,ms};return job;});
+  t.mock.method(globalThis,'clearTimeout',id=>{if(job===id)job=null;});
+  t.mock.method(globalThis,'fetch',async (url,init)=>{
+    const parsed=new URL(url,'https://localhost');
+    const kind=parsed.pathname.split('/').at(-1);
+    types.push(kind);
+    if(kind==='balance')return waitForBalance;
+    assert.equal(kind,'stats');
+    assert.equal(parsed.searchParams.get('live'),'1');
+    assert.ok(!parsed.searchParams.has('balance'));
+    const n=++started;
+    if(n>1)assert.equal(parsed.searchParams.get('since'),'r'+(n-1));
+    const value=n*321;
+    ended++;
+    return Response.json({ok:true,revision:'r'+n,generatedAt:Date.now(),usage:{activity:[
+      {...row,date:new Date(Date.now()+28800000).toISOString().slice(0,10),tokens:value,
+        input:value,cacheRead:0,cacheWrite:0,output:0}
+    ]}});
+  });
+  const settle=()=>new Promise(resolve=>setImmediate(resolve));
+  function render(){effects.length=0;pointer=0;return client.UsagePanel({t:x=>x});}
+  render();
+  cleanup.push(effects[0](),effects[1]());
+  await settle();
+  assert.equal(started,1);
+  const before=JSON.stringify(render());
+  assert.ok(before.includes('321'));
+  assert.ok(job && job.ms<=1000);
+  await job.fn();
+  assert.ok(JSON.stringify(render()).includes('642'));
+  assert.equal(types.filter(s=>s==='balance').length,0);
+  assert.equal(ended,2);
+  document.hidden=true;
+  await listeners.get('visibilitychange')();
+  assert.equal(started,2);
+  assert.equal(job,null);
+  document.hidden=false;
+  await listeners.get('visibilitychange')();
+  assert.equal(started,3);
+  cleanup.splice(0).forEach(fn=>fn?.());
+  assert.equal(job,null);
+  assert.equal(listeners.size,0);
+  release(Response.json({ok:false,reason:'unavailable'}));
+  await settle();
+  assert.equal(types.filter(s=>s==='balance').length,0);
+});

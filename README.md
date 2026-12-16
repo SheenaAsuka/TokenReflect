@@ -6,9 +6,9 @@
 
 <p align="center">在 DeepSeek Harness 里分开看个人和公用 API 的 Token 用量与费用。</p>
 
-<p align="center"><a href="https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip"><strong>下载 Windows ZIP</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2">发布说明</a> · <a href="README-zh.md">使用与开发指南</a> · <a href="https://github.com/SheenaAsuka/TokenReflect/issues">反馈问题</a></p>
+<p align="center"><a href="https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip"><strong>下载 beta.2 安装包</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip"><strong>下载开发版 ZIP（main）</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2">发布说明</a> · <a href="README-zh.md">使用与开发指南</a> · <a href="https://github.com/SheenaAsuka/TokenReflect/issues">反馈问题</a></p>
 
-**v0.1.0-beta.2** 已在 Windows 桌面版 DSH `0.3.0-rc.2` 和 `0.3.0-rc.3` 上验证。其他版本尚未验证。插件界面以中文为主。
+已在 Windows 桌面版 DSH `0.3.0-rc.2` 和 `0.3.0-rc.3` 验证。插件界面以中文为主。
 
 ## 今天哪个小时用得最多？
 
@@ -22,13 +22,16 @@
 
 ## 安装
 
-**从 beta.1 升级**　DSH rc.3 启动时会跳过旧版。请将 beta.2 解压到新目录，在插件管理器中选择新的 `package` 文件夹并重启 DSH。插件 ID 和本地费率设置保持不变，无需开启版本豁免。
+| 下载 | 解压后在 DSH 中选择 | 适用场景 |
+| --- | --- | --- |
+| [已发布版 beta.2](https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip) | `package` | 使用已打包的版本。[发布页](https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2)提供 TGZ 和 SHA-256 校验文件。 |
+| [开发版 main](https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip) | `TokenReflect-main` | 体验用量自动刷新、模型自动识别和 Kimi 等官方参考价同步。 |
 
-1. [下载 ZIP](https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip)，解压到一个新的固定目录。也可在[发布页](https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2)下载内容相同的 TGZ 和 SHA-256 校验文件。
-2. 在 DSH 打开「插件 → 添加插件」，粘贴解压后 **`package` 文件夹的完整路径**，例如 `D:\Plugins\TokenReflect\package`。这个目录里应直接包含 `package.json`、`cordis.patch.yml`、`lib` 和 `locale`。
-3. 核对包名 `dsh-token-reflect` 和版本 `0.1.0-beta.2`。如已启用同名旧版，请先停用。启用后如有提示，请重启 DSH。然后从侧栏打开 **TokenReflect**。
+1. 解压到一个可以长期保留的新目录。打开 DSH 的「插件 → 添加插件」，粘贴上表所列文件夹的完整路径。该目录下应直接包含 `package.json`、`cordis.patch.yml`、`lib` 和 `locale`。两版都无需编译或填写 API 密钥。
+2. 核对包名 `dsh-token-reflect`。两版共用插件 ID 和本地费率设置，切换时先停用旧版，避免同时启用。按提示重启 DSH，从侧栏打开 **TokenReflect**。
+3. 开发版 ZIP 下载的是当时的 `main` 源码。新提交合并后，已安装的副本不会自动更新。要跟进更新，请重新下载并解压到新目录，再切换安装路径。
 
-安装无需 npm、编译或 API 密钥。使用源码时选择含 `package.json` 的仓库根目录。插件能直接统计已有的本机历史。其他用量插件的别名、分组和费率需要在「来源与费率」中重新设置。
+如果仍在使用 beta.1，升级到 DSH rc.3 后请切换到 beta.2 或开发版。插件可直接统计本机历史。使用其他插件设置的别名、分组和费率需要重新配置。
 
 ## 从一周趋势查到某一天
 
@@ -40,9 +43,25 @@
 
 ![11 月消耗日历选中 27 日，下面显示个人账户和公用 API 的调用次数、缓存读取量和两种费用](docs/screenshots/calendar.png)
 
+## 开发版新增功能
+
+### 用量自动刷新
+
+插件启动时在后台建立本机用量索引，首次读取较长的历史需要几秒。索引就绪后，打开面板直接读取内存中的统计。DSH 写入新的用量记录后，插件只读取追加的日志批次。面板可见时，每 0.5 秒向本机检查一次统计是否变化，自动更新 Token 和费用。没有用量数据的流式文本不会计费。切到后台或关闭面板会暂停界面轮询。
+
+余额、用量和官方价目分别刷新。自动检查用量不会触发余额查询。用量索引只留在当前 DSH 进程内存中，插件卸载后清除。
+
+### 自动识别模型与同步参考价
+
+打开「来源与费率」并选择来源。「已识别模型」同时列出 DSH 已接入的模型和历史用过的模型。打开此页时立即读取本机目录，页面可见时每 30 秒重查。没有用量的模型也能提前设置费率。部分适配器无法列出模型时，首条用量写入后会自动显示。
+
+「自动同步官方价」默认关闭，按需开启。启用后，面板可见时每 12 小时核对一次 [Kimi](https://platform.kimi.com/docs/pricing/chat)、[DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) 和 [MiniMax](https://platform.minimax.cn/docs/pricing/overview) 的中国区公开价目。发现支持范围内尚未定价的接入模型时也会尝试提前检查。也可点「同步官方价」。请求只发往固定页面，不附带模型清单、密钥、用量或网关地址。价格变化从检测当天（北京时间）起生效。同步失败时保留已知价格，未匹配的型号显示「未匹配官方价」。
+
+Kimi K3.1 Pro HighSpeed 每百万 Token 的内置参考价为未命中输入 ¥26、缓存读取 ¥1.30、缓存写入 ¥26、输出 ¥136。DSH 未记录缓存时长，按默认 5 分钟估算，1 小时缓存写入的费用可能偏低。自动同步保留免费和自定义支出规则。实际按官方价结算的来源可选「跟随官方参考价」。
+
 ## 给不同 API 设置费率
 
-先通过目标来源完成一次调用，再打开「来源与费率」。桌面登录账号和 DeepSeek 官方 API 默认归入「个人」。新发现的第三方来源默认归入「其他」，显示「待定价」。
+桌面登录账号和 DeepSeek 官方 API 默认归入「个人」。新发现的第三方来源默认归入「其他」，显示「待定价」。
 
 - **免费网关**　选中尚未配置费率的来源，点「设为公用免费来源」。从首条可识别记录起，该来源的所有模型按零价估算支出，仍保留用量和可计算的官方参考费用。
 - **付费网关**　保存名称与分组，选择模型、生效日期和「自定义固定费率」，按每百万 Token 填写四项单价，再点「保存费率」。模型专属规则优先于来源默认规则。
@@ -56,12 +75,12 @@
 | 预计支出 | 按各来源和模型的设定费率合计，包含「其他」组中已定价的调用。 |
 | 参考总费用 | 个人账户费用加上公用账户按模型官方价估算的费用。「其他」组单列。 |
 
-内置价目快照核对于 2026-12-15，涵盖部分 [DeepSeek 模型](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)和 [MiniMax M4 系列](https://platform.minimax.cn/docs/pricing/overview)。日界和峰谷时段按北京时间计算，人民币和美元分开汇总。待定价的调用仍计入用量，金额只含已定价部分。实际扣款以服务商账单为准。
+内置价目快照核对于 2026-12-17，涵盖部分 Kimi、[DeepSeek 模型](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)和 [MiniMax M4 系列](https://platform.minimax.cn/docs/pricing/overview)。日界和峰谷时段按北京时间计算，人民币和美元分开汇总。待定价的调用仍计入用量，金额只含已定价部分。实际扣款以服务商账单为准。
 
 ## 数据与隐私
 
 - 插件在本机读取 DSH 的 JSONL 和 Zstandard 会话日志，不向项目作者发送日志、密钥或遥测数据。不同设备的历史不会自动合并。共用同一个提供商标识的多把密钥无法区分。
-- 默认只统计本机用量。点击「查询 DeepSeek 余额」后，插件会联系 DeepSeek，本次打开期间刷新也会查询余额。未登录时可能使用宿主的 `DEEPSEEK_API_KEY`。如果这个变量存放第三方凭据，请勿使用余额查询。
+- 默认只统计本机用量。点击「查询 DeepSeek 余额」后，插件会联系 DeepSeek，本次打开期间手动刷新也会查询余额。未登录时可能使用宿主的 `DEEPSEEK_API_KEY`。如果这个变量存放第三方凭据，请勿使用余额查询。
 - [反馈问题](https://github.com/SheenaAsuka/TokenReflect/issues)时，请附系统、DSH 和插件版本、复现步骤与脱敏报错。分享截图前请遮住账户、余额、来源标识、密钥和网关地址，避免上传原始会话。
 
 ## 开发与致谢

@@ -24,7 +24,7 @@ function run(args) {
 }
 run(['--test', '--test-reporter=spec', 'test/usage-history.test.mjs',
   'test/usage-service.test.mjs', 'test/desktop.test.mjs', 'test/client-boot.test.mjs',
-  'test/sources.test.mjs', 'test/pricing.test.mjs']);
+  'test/sources.test.mjs', 'test/pricing.test.mjs', 'test/price-catalog.test.mjs', 'test/live-usage.test.mjs']);
 // DSH readPluginMeta uses the runtime's internal Node module resolver.
 run(['--expose-internals','test/standalone.test.mjs']);
 run(['test/renderer.test.mjs']);
