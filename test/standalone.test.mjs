@@ -27,7 +27,18 @@ const { releasedV4SessionFormatCodec: codec } = await fromHost('dsh-session-form
 const read = filename => JSON.parse(fs.readFileSync(filename, 'utf8'));
 const manifest = read(path.join(pluginDir, 'package.json'));
 const version = boot.getDshRuntimeVersion();
-assert.equal(version, manifest.engines.dsh);
+const tested = ['0.3.0-rc.2', '0.3.0-rc.3'];
+assert.ok(tested.includes(version), 'Run against a tested DSH release');
+for (const v of tested) assert.equal(boot.evaluatePluginCompatibility(manifest, {}, v), undefined);
+for (const v of ['0.3.0-rc.1', '0.3.0-rc.4', '0.3.0']) {
+  assert.equal(boot.evaluatePluginCompatibility(manifest, {}, v)?.requirements['engines.dsh'], manifest.engines.dsh);
+}
+for (const [name, range] of Object.entries(manifest.peerDependencies)) {
+  if (!name.startsWith('@deepseek-ai/dsh-')) continue;
+  assert.equal(range, manifest.engines.dsh, name);
+  assert.equal(read(path.join(root, 'node_modules', name, 'package.json')).version, version, name);
+}
+assert.ok(boot.evaluatePluginCompatibility({ ...manifest, engines: { dsh: '0.3.0-rc.2' } }, {}, '0.3.0-rc.3'));
 assert.equal(boot.evaluatePluginCompatibility(manifest), undefined);
 assert.ok(boot.evaluatePluginCompatibility(manifest, {}, '0.2.0').requirements['engines.dsh']);
 assert.ok(boot.evaluatePluginCompatibility({
@@ -97,6 +108,7 @@ const ctx = new Context();
 const entry = await import(pathToFileURL(createRequire(path.join(dir, 'package.json')).resolve(rows[0].name)));
 try {
   assert.deepEqual(entry.inject, rows[0].inject);
+  ctx.provide('profileContext', { installAnchor: anchor });
   ctx.provide('deepseekAccount', { getBalance: async ({ version: v }) => {
     assert.equal(v, version);
     return { status: 'ready', value: [{ currency: 'CNY', balance: '8.50' }], bonusWallets: [] };

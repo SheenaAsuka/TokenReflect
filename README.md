@@ -6,9 +6,9 @@
 
 <p align="center">在 DeepSeek Harness 里分开看个人和公用 API 的 Token 用量与费用。</p>
 
-<p align="center"><a href="https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.1/dsh-token-reflect-0.1.0-beta.1.zip"><strong>下载 Windows ZIP</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.1">发布说明</a> · <a href="README-zh.md">使用与开发指南</a> · <a href="https://github.com/SheenaAsuka/TokenReflect/issues">反馈问题</a></p>
+<p align="center"><a href="https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip"><strong>下载 Windows ZIP</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2">发布说明</a> · <a href="README-zh.md">使用与开发指南</a> · <a href="https://github.com/SheenaAsuka/TokenReflect/issues">反馈问题</a></p>
 
-**v0.1.0-beta.1** 已在 Windows 桌面版 DSH `0.3.0-rc.2` 上验证。安装时会检查宿主版本，其他版本尚未验证。插件界面以中文为主。
+**v0.1.0-beta.2** 已在 Windows 桌面版 DSH `0.3.0-rc.2` 和 `0.3.0-rc.3` 上验证。其他版本尚未验证。插件界面以中文为主。
 
 ## 今天哪个小时用得最多？
 
@@ -22,9 +22,11 @@
 
 ## 安装
 
-1. [下载 ZIP](https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.1/dsh-token-reflect-0.1.0-beta.1.zip)，解压到一个新的固定目录。也可在[发布页](https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.1)下载内容相同的 TGZ 和 SHA-256 校验文件。
+**从 beta.1 升级**　DSH rc.3 启动时会跳过旧版。请将 beta.2 解压到新目录，在插件管理器中选择新的 `package` 文件夹并重启 DSH。插件 ID 和本地费率设置保持不变，无需开启版本豁免。
+
+1. [下载 ZIP](https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip)，解压到一个新的固定目录。也可在[发布页](https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2)下载内容相同的 TGZ 和 SHA-256 校验文件。
 2. 在 DSH 打开「插件 → 添加插件」，粘贴解压后 **`package` 文件夹的完整路径**，例如 `D:\Plugins\TokenReflect\package`。这个目录里应直接包含 `package.json`、`cordis.patch.yml`、`lib` 和 `locale`。
-3. 核对包名 `dsh-token-reflect` 和版本 `0.1.0-beta.1`。如已启用同名旧版，请先停用。启用后如有提示，请重启 DSH。然后从侧栏打开 **TokenReflect**。
+3. 核对包名 `dsh-token-reflect` 和版本 `0.1.0-beta.2`。如已启用同名旧版，请先停用。启用后如有提示，请重启 DSH。然后从侧栏打开 **TokenReflect**。
 
 安装无需 npm、编译或 API 密钥。使用源码时选择含 `package.json` 的仓库根目录。插件能直接统计已有的本机历史。其他用量插件的别名、分组和费率需要在「来源与费率」中重新设置。
 

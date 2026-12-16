@@ -7,14 +7,40 @@ import { apply, daysFromQuery, freshFromQuery } from '../lib/index.js';
 import { clientMetadata, readBalance } from '../lib/balance.js';
 
 const url = new URL('https://localhost/api/dsh-token-reflect/stats?locale=zh-CN&offset=28800');
-const context = services => ({ get: name => services[name] });
+function hostManifest(version) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-test-host-'));
+  const installAnchor = path.join(dir, 'package.json');
+  fs.writeFileSync(installAnchor, JSON.stringify({ name: '@deepseek-ai/dsh', version }), { flag: 'wx' });
+  return { installAnchor };
+}
+const profileContext = hostManifest('0.3.0-rc.3');
+const context = services => ({ get: name => ({ profileContext, ...services })[name] });
 
 test('route parameters are bounded and account calls use the desktop metadata contract', () => {
-  assert.deepEqual(clientMetadata(url), { locale: 'zh-CN', timezoneOffsetSeconds: 28800, version: '0.3.0-rc.2' });
+  for (const version of ['0.3.0-rc.2', '0.3.0-rc.3']) {
+    const query = new URL(url);
+    query.searchParams.set('version', '0.0.0');
+    assert.deepEqual(clientMetadata(query, hostManifest(version).installAnchor), {
+      locale: 'zh-CN', timezoneOffsetSeconds: 28800, version,
+    });
+  }
   assert.equal(daysFromQuery({ url: '/?days=9999' }), 90);
   assert.equal(daysFromQuery({ url: '/?days=-1' }), 1);
   assert.equal(daysFromQuery({ url: '/?days=bad' }), 7);
   assert.equal(freshFromQuery({ url: '/?fresh=1' }), true);
+});
+
+test('missing or invalid runtime data does not send account requests or switch credentials', async () => {
+  let calls = 0;
+  for (const profileContext of [undefined, hostManifest('0.3.0-rc.2 || 0.3.0-rc.3')]) {
+    const result = await readBalance(context({
+      profileContext,
+      deepseekAccount: { getBalance: async () => { calls++; return null; } },
+      credentials: { resolve: async () => { calls++; } },
+    }), url);
+    assert.equal(result.reason, 'unavailable');
+  }
+  assert.equal(calls, 0);
 });
 
 test('account wallets preserve denominations and never trigger an API key request', async () => {

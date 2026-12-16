@@ -6,9 +6,9 @@
 
 <p align="center">Track token usage and costs for personal and shared APIs in DeepSeek Harness.</p>
 
-<p align="center"><a href="https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.1/dsh-token-reflect-0.1.0-beta.1.zip"><strong>Download ZIP for Windows</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.1">Release notes</a> · <a href="README-zh.md">Developer guide (中文)</a> · <a href="https://github.com/SheenaAsuka/TokenReflect/issues">Report an issue</a></p>
+<p align="center"><a href="https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip"><strong>Download ZIP for Windows</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2">Release notes</a> · <a href="README-zh.md">Developer guide (中文)</a> · <a href="https://github.com/SheenaAsuka/TokenReflect/issues">Report an issue</a></p>
 
-**v0.1.0-beta.1** was tested with DSH Desktop `0.3.0-rc.2` on Windows. The installer checks the host version. Other versions are untested. Most controls are in Chinese, so this guide includes the labels you’ll see on screen.
+**v0.1.0-beta.2** supports DSH Desktop `0.3.0-rc.2` and `0.3.0-rc.3` on Windows. Other versions are untested. Most controls are in Chinese, so this guide includes the labels you’ll see on screen.
 
 ## When did usage peak today?
 
@@ -22,9 +22,11 @@ Open **用量总览** (Overview) and select **今天** (Today). In this example,
 
 ## Install
 
-1. [Download the ZIP](https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.1/dsh-token-reflect-0.1.0-beta.1.zip) and extract it to a new folder you can keep in place. The [release page](https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.1) also provides a TGZ with the same contents and a SHA-256 checksum file.
+**Upgrading from beta.1?** DSH rc.3 skips the previous version at startup. Extract beta.2 to a new folder, select its `package` directory in the plugin manager and restart DSH. This update keeps the plugin ID and local pricing settings. No compatibility override is needed.
+
+1. [Download the ZIP](https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip) and extract it to a new folder you can keep in place. The [release page](https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2) also provides a TGZ with the same contents and a SHA-256 checksum file.
 2. In DSH, open **插件 → 添加插件** (Plugins → Add plugin). Paste the **absolute path to the extracted `package` folder**, such as `D:\Plugins\TokenReflect\package`. It should directly contain `package.json`, `cordis.patch.yml`, `lib` and `locale`.
-3. Check the package name `dsh-token-reflect` and version `0.1.0-beta.1`. Disable any older copy of the same plugin, enable this one, restart DSH if prompted and open **TokenReflect** in the sidebar.
+3. Check the package name `dsh-token-reflect` and version `0.1.0-beta.2`. Disable any older copy of the same plugin, enable this one, restart DSH if prompted and open **TokenReflect** in the sidebar.
 
 Installation requires no npm, build step or API key. To run from source, select the repository root containing `package.json`. TokenReflect reads existing local history. Recreate aliases, groups and rates from other plugins in **来源与费率** (Sources and rates).
 

@@ -1,15 +1,15 @@
-# TokenReflect 0.1.0-beta.1 安装与二次开发指南
+# TokenReflect 0.1.0-beta.2 安装与二次开发指南
 
 ## 在桌面版加载
 
-适配 Windows 版 DeepSeek Harness `0.3.0-rc.2`。使用已安装的 DSH 运行库，源码可直接加载。桌面版升级后请先运行文末的兼容性验证。
+适配 Windows 版 DeepSeek Harness `0.3.0-rc.2` 和 `0.3.0-rc.3`。使用已安装的 DSH 运行库，源码可直接加载。桌面版升级后请先运行文末的兼容性验证。
 
-1. 在 [GitHub Releases](https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.1) 选择 `dsh-token-reflect-0.1.0-beta.1.zip` 或 `dsh-token-reflect-0.1.0-beta.1.tgz`，解压到新的空目录。Windows 用户可右键 ZIP 选择「全部解压缩」。
+1. 在 [GitHub Releases](https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2) 选择 `dsh-token-reflect-0.1.0-beta.2.zip` 或 `dsh-token-reflect-0.1.0-beta.2.tgz`，解压到新的空目录。Windows 用户可右键 ZIP 选择「全部解压缩」。
 2. 复制解压后 `package` 目录的完整路径，在桌面版「插件 → 添加插件」粘贴。若使用源码，选择直接包含 `package.json`、`cordis.patch.yml`、`locale` 和 `lib` 的目录。
-3. 核对预览中的包名为 `dsh-token-reflect`、版本为 `0.1.0-beta.1`。如果显示其他版本，先检查安装来源。同名版本共用路由与侧栏入口，已有旧版时请用桌面版的插件管理功能切换，避免重复启用。
+3. 核对预览中的包名为 `dsh-token-reflect`、版本为 `0.1.0-beta.2`。如果显示其他版本，先检查安装来源。同名版本共用路由与侧栏入口，已有旧版时请用桌面版的插件管理功能切换，避免重复启用。
 4. 安装并启用。若桌面版提示重启，先保存工作。请保持本地安装来源目录可用。点击侧栏底部「TokenReflect」打开面板，侧栏收起时入口显示为图标。
 
-本试用版通过 GitHub 分发。请直接使用解压后的目录安装。可以使用 PowerShell 的 `Get-FileHash -Algorithm SHA256` 检查下载文件，结果应与同版 `SHA256SUMS-0.1.0-beta.1.txt` 中对应文件名的哈希值一致。
+本试用版通过 GitHub 分发。请直接使用解压后的目录安装。可以使用 PowerShell 的 `Get-FileHash -Algorithm SHA256` 检查下载文件，结果应与同版 `SHA256SUMS-0.1.0-beta.2.txt` 中对应文件名的哈希值一致。
 
 中文和英文显示名均为「TokenReflect」。本项目使用独立的包名、接口、样式和设置键。旧插件的本机日志可直接统计，别名、来源分组和自定义价格需要重新设置。
 
@@ -100,6 +100,10 @@ TokenReflect 是基于 [lurejewel/dsh-usage-plugin](https://github.com/lurejewel
 
 `GET /api/dsh-token-reflect/stats?days=7&history=all&fresh=1` 沿用宿主 Connection 的所有者访问限制。`days` 控制兼容旧接口的 1 至 90 天序列。`history=all` 另外返回按日期、提供商、模型、时段、来源依据、明细完整度和是否有缓存写入量汇总的 `usage.activity`，以及 `repeated`、`zero` 和时区信息。`usage.hourly.date` 是今天的北京时间日期，`usage.hourly.rows` 按小时、来源及模型返回 Token 和调用次数。它由同一批已去重记录生成，全天合计时只使用 `usage.activity`，避免重复统计。全历史计价由前端完成，不同币种不做换汇。`GET /api/dsh-token-reflect/balance` 仅查余额。统计路由默认返回 `balance: null`，显式附加 `balance=1` 才会同时查余额。
 
+### 宿主兼容性
+
+DSH 在加载插件包时优先检查 `engines.dsh`。本版仅声明支持完成验证的 rc.2 和 rc.3，宿主依赖使用相同的版本范围。余额查询从宿主提供的 `profileContext.installAnchor` 读取当前 DSH 的准确版本。只查看用量时不会查询余额。
+
 ### 离线验证与打包
 
 需要完整源码仓库和 Node.js 24。下例用 DSH 随附的 Node，在源码根目录的 PowerShell 中运行。请按本机位置调整安装路径。
@@ -119,4 +123,4 @@ $node = Join-Path $resources 'runtime\primary-runtime\dependencies\node\bin\node
 & $node scripts/pack.mjs
 ```
 
-默认生成 `dsh-token-reflect-0.1.0-beta.1.tgz`，目标已存在时会停止，也可在脚本名后指定新的文件路径。运行包只含清单、插件代码、语言文件、说明与许可证。测试、开发脚本和 Git 历史保留在源码仓库。DSH 更新后先检查新宿主的版本、会话编码、Connection、余额接口和界面插槽，再更新版本声明并重新验证。
+默认生成 `dsh-token-reflect-0.1.0-beta.2.tgz`，目标已存在时会停止，也可在脚本名后指定新的文件路径。运行包包含清单、插件代码、图标、语言文件、中英文说明、演示截图与许可证。测试、开发脚本和 Git 历史保留在源码仓库。DSH 更新后先检查新宿主的版本、会话编码、Connection、余额接口和界面插槽，再更新版本声明并重新验证。

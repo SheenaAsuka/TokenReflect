@@ -1,6 +1,6 @@
 {
   "name": "dsh-token-reflect",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "TokenReflect · 今日小时图、分来源费用、官方参考价与消耗日历",
   "type": "module",
   "main": "lib/index.js",
@@ -19,7 +19,9 @@
     "README.md",
     "README-zh.md",
     "LICENSE",
-    "icon.svg"
+    "icon.svg",
+    "README.en.md",
+    "docs/screenshots"
   ],
   "license": "MIT",
   "keywords": [
@@ -36,7 +38,7 @@
   ],
   "engines": {
     "node": ">=24",
-    "dsh": "0.3.0-rc.2"
+    "dsh": "0.3.0-rc.2 || 0.3.0-rc.3"
   },
   "scripts": {
     "test": "node --test test/usage-history.test.mjs test/usage-service.test.mjs test/desktop.test.mjs test/client-boot.test.mjs test/sources.test.mjs test/pricing.test.mjs",
@@ -68,15 +70,15 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.2.0",
-    "@deepseek-ai/dsh-client-connection": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-credentials": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-deepseek-account": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-sidebar": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-layout": "0.3.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-react": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-connection": "0.3.0-rc.2 || 0.3.0-rc.3",
+    "@deepseek-ai/dsh-credentials": "0.3.0-rc.2 || 0.3.0-rc.3",
+    "@deepseek-ai/dsh-deepseek-account": "0.3.0-rc.2 || 0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-sidebar": "0.3.0-rc.2 || 0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.2 || 0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.2 || 0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.2 || 0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-layout": "0.3.0-rc.2 || 0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-ui-react": "0.3.0-rc.2 || 0.3.0-rc.3",
     "react": "^19.0.0"
   },
   "private": true,
