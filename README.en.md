@@ -6,9 +6,9 @@
 
 <p align="center">Track token usage and costs for personal and shared APIs in DeepSeek Harness.</p>
 
-<p align="center"><a href="https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip"><strong>Download ZIP for Windows</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2">Release notes</a> · <a href="README-zh.md">Developer guide (中文)</a> · <a href="https://github.com/SheenaAsuka/TokenReflect/issues">Report an issue</a></p>
+<p align="center"><a href="https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip"><strong>Download beta.2</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip"><strong>Download development ZIP (main)</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2">Release notes</a> · <a href="README-zh.md">Developer guide (中文)</a> · <a href="https://github.com/SheenaAsuka/TokenReflect/issues">Report an issue</a></p>
 
-**v0.1.0-beta.2** supports DSH Desktop `0.3.0-rc.2` and `0.3.0-rc.3` on Windows. Other versions are untested. Most controls are in Chinese, so this guide includes the labels you’ll see on screen.
+Tested on Windows with DSH Desktop `0.3.0-rc.2` and `0.3.0-rc.3`. Most controls are in Chinese. This guide includes the labels you’ll see on screen.
 
 ## When did usage peak today?
 
@@ -22,13 +22,16 @@ Open **用量总览** (Overview) and select **今天** (Today). In this example,
 
 ## Install
 
-**Upgrading from beta.1?** DSH rc.3 skips the previous version at startup. Extract beta.2 to a new folder, select its `package` directory in the plugin manager and restart DSH. This update keeps the plugin ID and local pricing settings. No compatibility override is needed.
+| Download | Folder to select in DSH | What you get |
+| --- | --- | --- |
+| [Release beta.2](https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip) | `package` | A packaged build. The [release page](https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2) includes a TGZ and SHA-256 checksums. |
+| [Development build (main)](https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip) | `TokenReflect-main` | Live usage updates, model detection and optional price sync for Kimi and other supported providers. |
 
-1. [Download the ZIP](https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip) and extract it to a new folder you can keep in place. The [release page](https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2) also provides a TGZ with the same contents and a SHA-256 checksum file.
-2. In DSH, open **插件 → 添加插件** (Plugins → Add plugin). Paste the **absolute path to the extracted `package` folder**, such as `D:\Plugins\TokenReflect\package`. It should directly contain `package.json`, `cordis.patch.yml`, `lib` and `locale`.
-3. Check the package name `dsh-token-reflect` and version `0.1.0-beta.2`. Disable any older copy of the same plugin, enable this one, restart DSH if prompted and open **TokenReflect** in the sidebar.
+1. Extract the ZIP to a new folder you can keep in place. In **插件 → 添加插件** (Plugins → Add plugin), paste the full path to the folder in the table. It must directly contain `package.json`, `cordis.patch.yml`, `lib` and `locale`. Both builds run without compilation or an API key.
+2. Check the package name `dsh-token-reflect`. Both builds share a plugin ID and local rate settings. Disable the previous copy before switching. Restart DSH if prompted and open **TokenReflect** in the sidebar.
+3. The development ZIP is a snapshot of `main` when you download it. Installed copies do not update automatically. To try a newer commit, download a fresh ZIP, extract it to a new folder and switch the plugin path.
 
-Installation requires no npm, build step or API key. To run from source, select the repository root containing `package.json`. TokenReflect reads existing local history. Recreate aliases, groups and rates from other plugins in **来源与费率** (Sources and rates).
+If you used beta.1, switch to beta.2 or main for DSH rc.3. TokenReflect reads existing local history. Recreate aliases, groups and rates from other plugins in **来源与费率** (Sources and rates).
 
 ## From a weekly trend to a single day
 
@@ -40,9 +43,25 @@ In **消耗日历** (Usage calendar), switch between **Token 用量** (tokens), 
 
 ![November heatmap with the 27th selected. The table breaks down calls, cache reads and both cost estimates by model.](docs/screenshots/calendar.png)
 
+## New on main
+
+### Live usage updates
+
+The plugin builds a usage index in memory when DSH loads it. The first scan can take several seconds. Once ready, the panel opens on the latest counters. Appended log batches update the index. While visible, the panel checks for local changes every half second and recalculates costs when DSH records usage. Streaming text alone does not count as a billable event. Checks pause when the panel is hidden or closed.
+
+Usage checks never query the account balance. Balance and price checks run independently. The usage index stays in memory for the lifetime of the plugin.
+
+### Model detection and optional price sync
+
+Open **来源与费率** (Sources and rates) and pick a provider. **已识别模型** combines models registered in DSH with previously used models. The list refreshes on opening and every 30 seconds while visible. If an adapter has no directory, the model appears when DSH logs its first usage.
+
+Enable **自动同步官方价** (off by default) for 12-hour checks while the panel is visible, or click **同步官方价** for a one-time check. Newly detected models from supported vendors with no known price may prompt an earlier check. Only the public mainland China price pages for [Kimi](https://platform.kimi.com/docs/pricing/chat), [DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) and [MiniMax](https://platform.minimax.cn/docs/pricing/overview) are requested. The plugin sends no model list, usage, gateway URL or keys. Changes apply from the day detected in Beijing time. Failed checks keep the last known rates. Unmatched models stay unpriced.
+
+Kimi K3.1 Pro HighSpeed starts at ¥26 for uncached input, ¥1.30 for cache reads, ¥26 for cache writes and ¥136 for output per million tokens. DSH omits cache duration, so estimates assume five minutes and can understate one-hour writes. Sync preserves free and custom spending rules. Select **跟随官方参考价** to use list prices for spending.
+
 ## Set rates for each API
 
-Make a call through the provider first, then open **来源与费率** (Sources and rates). The desktop account and official DeepSeek API default to **个人** (Personal). New third-party providers start in **其他** (Other) with **待定价** (Unpriced) status.
+The desktop account and official DeepSeek API default to **个人** (Personal). New third-party providers start in **其他** (Other) with **待定价** (Unpriced) status.
 
 - **Free gateway** — Select a provider with no rate rules and click **设为公用免费来源** (Mark as free shared source). From its first recorded use, every model on this provider counts toward usage with zero estimated spend. Supported models still show their reference cost.
 - **Paid gateway** — Save the name and group, select the model and effective date, then choose **自定义固定费率** (Custom fixed rate). Enter the four prices per million tokens and click **保存费率** (Save rate). Model-specific rules take precedence over provider defaults.
@@ -56,12 +75,12 @@ The example below sets a new rate for Flash alone, starting December 1. Saving i
 | Estimated spend | Apply the configured provider and model rates to all priced calls, including the Other group. |
 | Reference total | Add personal costs to the cost of shared usage at published model rates. The Other group is shown separately. |
 
-The built-in price snapshot was checked on 2026-12-15 and covers selected [DeepSeek models](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) and [MiniMax M4 variants](https://platform.minimax.cn/docs/pricing/overview). Days and peak hours follow Beijing time (UTC+8). CNY and USD are totaled separately. Unpriced calls count toward usage, while cost totals include only priced calls. Check your provider’s bill for actual charges.
+The built-in price snapshot was checked on 2026-12-17 and covers selected Kimi, [DeepSeek models](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) and [MiniMax M4 variants](https://platform.minimax.cn/docs/pricing/overview). Days and peak hours follow Beijing time (UTC+8). CNY and USD are totaled separately. Unpriced calls count toward usage, while cost totals include only priced calls. Check your provider’s bill for actual charges.
 
 ## Data and privacy
 
 - TokenReflect reads local DSH session logs in JSONL and Zstandard formats. It sends no logs, keys or telemetry to the maintainer. Histories on different devices stay separate. Multiple keys sharing one provider ID cannot be distinguished.
-- Usage statistics are local by default. **查询 DeepSeek 余额** (Check DeepSeek balance) contacts DeepSeek and enables balance checks on refresh until the panel closes. When signed out, DSH may supply `DEEPSEEK_API_KEY`. Avoid balance checks if that variable contains a third-party credential.
+- Usage statistics are local by default. **查询 DeepSeek 余额** (Check DeepSeek balance) contacts DeepSeek and enables balance checks on manual refresh until the panel closes. When signed out, DSH may supply `DEEPSEEK_API_KEY`. Avoid balance checks if that variable contains a third-party credential.
 - When [reporting an issue](https://github.com/SheenaAsuka/TokenReflect/issues), include your OS, DSH and plugin versions, steps to reproduce and a redacted error message. Hide accounts, balances, provider IDs, keys and gateway addresses in screenshots. Keep raw session files private.
 
 ## Development and credits

@@ -102,7 +102,7 @@ test('Connection GET routes keep statistics available without credentials', asyn
     if (previous === undefined) delete process.env.DSH_HOME;
     else process.env.DSH_HOME = previous;
   }
-  assert.deepEqual(routes.map(r=>r.path).sort(),['/api/dsh-token-reflect/balance','/api/dsh-token-reflect/stats']);
+  assert.deepEqual(routes.map(r=>r.path).sort(),['/api/dsh-token-reflect/balance','/api/dsh-token-reflect/catalog','/api/dsh-token-reflect/stats']);
   for (const route of routes) {
     assert.deepEqual(route.methods, ['GET']);
     assert.equal(route.requestBody, 'buffered');

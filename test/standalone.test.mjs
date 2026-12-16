@@ -109,6 +109,13 @@ const entry = await import(pathToFileURL(createRequire(path.join(dir, 'package.j
 try {
   assert.deepEqual(entry.inject, rows[0].inject);
   ctx.provide('profileContext', { installAnchor: anchor });
+  const { LlmRuntime, LlmAdapter } = await fromHost('dsh-llm');
+  const llm = new LlmRuntime(ctx);
+  let configured = 'Kimi-K3.1-Pro-HighSpeed';
+  class Example extends LlmAdapter {
+    async listModels(provider) { return [{provider, id:configured, name:'omitted'}]; }
+  }
+  llm.registerAdapter(['example'],new Example());
   ctx.provide('deepseekAccount', { getBalance: async ({ version: v }) => {
     assert.equal(v, version);
     return { status: 'ready', value: [{ currency: 'CNY', balance: '8.50' }], bonusWallets: [] };
@@ -119,6 +126,20 @@ try {
   const router = ctx.connection.createSharedFetchHandler('/api');
   const request = (suffix, peer = ctx.connection.browserPeer, method = 'GET') =>
     router.fetch(new Request('http://localhost/api/dsh-token-reflect/' + suffix, { method }), peer);
+  assert.deepEqual(await (await request('catalog')).json(), {
+    models:[{provider:'example',model:'Kimi-K3.1-Pro-HighSpeed'}],partial:false,
+  });
+  configured = 'kimi-k3.1-pro';
+  assert.deepEqual((await (await request('catalog')).json()).models,[{provider:'example',model:configured}]);
+  assert.equal((await request('catalog?prices=auto', { principal: { kind: 'guest' } })).status, 403);
+  assert.equal((await request('catalog?prices=http')).status, 400);
+  const live=await (await request('stats?live=1&history=all')).json();
+  assert.equal(live.usage.today.tokens,900);
+  assert.equal(live.balance,undefined);
+  const same=await (await request('stats?live=1&history=all&since='+live.revision)).json();
+  assert.equal(same.unchanged,true);
+  assert.equal(same.usage,undefined);
+  assert.equal((await request('stats?live=1',{principal:{kind:'guest'}})).status,403);
   const stats = await request('stats?fresh=1&days=10&history=all');
   assert.equal(stats.status, 200);
   const data = await stats.json();
