@@ -4,7 +4,9 @@
 
 ## 在桌面版加载
 
-**使用 DSH `0.3.0-rc.4`？** 请[下载开发版 ZIP](https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip)，解压后在「插件 → 添加插件」中选择 `TokenReflect-main` 目录。已发布的 beta.2 仅支持 rc.2 和 rc.3。
+**使用 DSH rc.4 或后续 0.3.x 版本？** 请[下载开发版 ZIP](https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip)，解压后在「插件 → 添加插件」中选择 `TokenReflect-main` 目录。已发布的 beta.2 仅支持 rc.2 和 rc.3。
+
+开发版的 DSH 版本范围为 `>=0.3.0-rc.2 <0.4.0-0`。已在 Windows 的 rc.2、rc.3 和 rc.4 验证。后续 0.3.x 版本可通过版本检查，实际功能取决于宿主接口。0.4.0 起（含预览版）需重新验证。
 
 | 下载 | 解压后在 DSH 中选择 | 适用场景 |
 | --- | --- | --- |
@@ -122,7 +124,7 @@ TokenReflect 是基于 [lurejewel/dsh-usage-plugin](https://github.com/lurejewel
 
 ### 宿主兼容性
 
-DSH 在加载插件包时优先检查 `engines.dsh`。开发版声明支持已验证的 `0.3.0-rc.2`、`0.3.0-rc.3` 和 `0.3.0-rc.4`，宿主依赖使用相同的版本范围。余额查询从宿主提供的 `profileContext.installAnchor` 读取当前 DSH 的准确版本。只查看用量时不会查询余额。
+DSH 优先检查 `engines.dsh`。所有 `@deepseek-ai/dsh-*` 宿主依赖使用相同范围。上界 `<0.4.0-0` 会排除 0.4.0 的预览版。范围内的升级无需逐版修改清单或启用版本豁免。插件不会改写自身文件。余额查询从宿主提供的 `profileContext.installAnchor` 读取当前 DSH 的准确版本。只查看用量时不会查询余额。
 
 ### 离线验证与打包
 
@@ -143,4 +145,4 @@ $node = Join-Path $resources 'runtime\primary-runtime\dependencies\node\bin\node
 & $node scripts/pack.mjs
 ```
 
-默认生成 `dsh-token-reflect-0.1.0-beta.2.dev.1.tgz`，目标已存在时会停止，也可在脚本名后指定新的文件路径。运行包包含清单、插件代码、图标、语言文件、中英文说明、演示截图与许可证。测试、开发脚本和 Git 历史保留在源码仓库。DSH 更新后先检查新宿主的版本、会话编码、Connection、余额接口和界面插槽，再更新版本声明并重新验证。
+默认生成 `dsh-token-reflect-0.1.0-beta.2.dev.1.tgz`，目标已存在时会停止，也可在脚本名后指定新的文件路径。运行包包含清单、插件代码、图标、语言文件、中英文说明、演示截图与许可证。测试、开发脚本和 Git 历史保留在源码仓库。可对新宿主直接运行上述验证，检查加载、会话编码、Connection、余额接口和界面插槽。测试中的未来版本号只用于检查范围边界。
