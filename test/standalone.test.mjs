@@ -27,11 +27,30 @@ const { releasedV4SessionFormatCodec: codec } = await fromHost('dsh-session-form
 const read = filename => JSON.parse(fs.readFileSync(filename, 'utf8'));
 const manifest = read(path.join(pluginDir, 'package.json'));
 const version = boot.getDshRuntimeVersion();
-const tested = ['0.3.0-rc.2', '0.3.0-rc.3', '0.3.0-rc.4'];
-assert.ok(tested.includes(version), 'Run against a tested DSH release');
-for (const v of tested) assert.equal(boot.evaluatePluginCompatibility(manifest, {}, v), undefined);
-for (const v of ['0.3.0-rc.1', '0.3.0-rc.5', '0.3.0']) {
-  assert.equal(boot.evaluatePluginCompatibility(manifest, {}, v)?.requirements['engines.dsh'], manifest.engines.dsh);
+// The installed host runs the integration checks below. These additional
+// versions exercise only the loader's range policy, including prereleases.
+assert.equal(boot.evaluatePluginCompatibility(manifest), undefined,
+  'DSH ' + version + ' is outside ' + manifest.engines.dsh);
+const accepted = [
+  '0.3.0-rc.2', '0.3.0-rc.3', '0.3.0-rc.4', '0.3.0-rc.5',
+  '0.3.0-rc.12', '0.3.0', '0.3.1-rc.1', '0.3.1', '0.3.99+test',
+];
+const excluded = [
+  '0.2.99', '0.3.0-beta.9', '0.3.0-rc.1', '0.4.0-0',
+  '0.4.0-alpha.1', '0.4.0-rc.1', '0.4.0', '1.0.0',
+];
+// Match both engines.dsh and the peer-only fallback. The upper bound must
+// exclude the first 0.4 prerelease even with includePrerelease enabled.
+const peersOnly = { ...manifest, engines: {} };
+for (const v of accepted) {
+  assert.equal(boot.evaluatePluginCompatibility(manifest, {}, v), undefined, v);
+  assert.equal(boot.evaluatePluginCompatibility(peersOnly, {}, v), undefined, v);
+}
+for (const v of excluded) {
+  const issue = boot.evaluatePluginCompatibility(manifest, {}, v);
+  assert.equal(issue?.requirements['engines.dsh'], manifest.engines.dsh, v);
+  assert.equal(issue?.exempted, false, v);
+  assert.ok(boot.evaluatePluginCompatibility(peersOnly, {}, v), v);
 }
 for (const [name, range] of Object.entries(manifest.peerDependencies)) {
   if (!name.startsWith('@deepseek-ai/dsh-')) continue;
@@ -39,7 +58,6 @@ for (const [name, range] of Object.entries(manifest.peerDependencies)) {
   assert.equal(read(path.join(root, 'node_modules', name, 'package.json')).version, version, name);
 }
 assert.ok(boot.evaluatePluginCompatibility({ ...manifest, engines: { dsh: '0.3.0-rc.2' } }, {}, '0.3.0-rc.3'));
-assert.equal(boot.evaluatePluginCompatibility(manifest), undefined);
 assert.ok(boot.evaluatePluginCompatibility(manifest, {}, '0.2.0').requirements['engines.dsh']);
 assert.ok(boot.evaluatePluginCompatibility({
   name: manifest.name, version: '0.1.5', peerDependencies: {

@@ -8,7 +8,9 @@
 
 <p align="center"><a href="https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip"><strong>下载 beta.2 安装包</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip"><strong>下载开发版 ZIP（main）</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2">发布说明</a> · <a href="README-zh.md">使用与开发指南</a> · <a href="https://github.com/SheenaAsuka/TokenReflect/issues">反馈问题</a></p>
 
-**使用 DSH `0.3.0-rc.4`？** 请[下载开发版 ZIP](https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip)，解压后在「插件 → 添加插件」中选择 `TokenReflect-main` 目录。已发布的 beta.2 仅支持 rc.2 和 rc.3。
+**使用 DSH rc.4 或后续 0.3.x 版本？** 请[下载开发版 ZIP](https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip)，解压后在「插件 → 添加插件」中选择 `TokenReflect-main` 目录。已发布的 beta.2 仅支持 rc.2 和 rc.3。
+
+开发版的 DSH 版本范围为 `>=0.3.0-rc.2 <0.4.0-0`。已在 Windows 的 rc.2、rc.3 和 rc.4 验证。后续 0.3.x 版本可通过版本检查，实际功能取决于宿主接口。0.4.0 起（含预览版）需重新验证。
 
 ## 今天哪个小时用得最多？
 

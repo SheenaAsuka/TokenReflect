@@ -8,7 +8,9 @@
 
 <p align="center"><a href="https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip"><strong>Download beta.2</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip"><strong>Download development ZIP (main)</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2">Release notes</a> · <a href="README-zh.md">Developer guide (中文)</a> · <a href="https://github.com/SheenaAsuka/TokenReflect/issues">Report an issue</a></p>
 
-**Using DSH `0.3.0-rc.4`?** [Download the development ZIP](https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip), extract it and select `TokenReflect-main` in **插件 → 添加插件** (Plugins → Add plugin). Release beta.2 supports only rc.2 and rc.3.
+**Using DSH rc.4 or a later 0.3.x build?** [Download the development ZIP](https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip), extract it and select `TokenReflect-main` in **插件 → 添加插件** (Plugins → Add plugin). Release beta.2 supports only rc.2 and rc.3.
+
+The development build declares `>=0.3.0-rc.2 <0.4.0-0`. We tested rc.2, rc.3 and rc.4 on Windows. Later 0.3.x builds can pass the version check without a manifest edit. Host API changes may still require a plugin update. The range excludes 0.4.0 and its prereleases.
 
 ## When did usage peak today?
 
