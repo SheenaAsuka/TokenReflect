@@ -38,7 +38,7 @@
   ],
   "engines": {
     "node": ">=24",
-    "dsh": "0.3.0-rc.2 || 0.3.0-rc.3"
+    "dsh": "0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4"
   },
   "scripts": {
     "test": "node --test test/usage-history.test.mjs test/usage-service.test.mjs test/desktop.test.mjs test/client-boot.test.mjs test/sources.test.mjs test/pricing.test.mjs test/price-catalog.test.mjs test/live-usage.test.mjs",
@@ -70,15 +70,15 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.2.0",
-    "@deepseek-ai/dsh-client-connection": "0.3.0-rc.2 || 0.3.0-rc.3",
-    "@deepseek-ai/dsh-credentials": "0.3.0-rc.2 || 0.3.0-rc.3",
-    "@deepseek-ai/dsh-deepseek-account": "0.3.0-rc.2 || 0.3.0-rc.3",
-    "@deepseek-ai/dsh-client-ui-sidebar": "0.3.0-rc.2 || 0.3.0-rc.3",
-    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.2 || 0.3.0-rc.3",
-    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.2 || 0.3.0-rc.3",
-    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.2 || 0.3.0-rc.3",
-    "@deepseek-ai/dsh-client-ui-layout": "0.3.0-rc.2 || 0.3.0-rc.3",
-    "@deepseek-ai/dsh-client-ui-react": "0.3.0-rc.2 || 0.3.0-rc.3",
+    "@deepseek-ai/dsh-client-connection": "0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4",
+    "@deepseek-ai/dsh-credentials": "0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4",
+    "@deepseek-ai/dsh-deepseek-account": "0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-sidebar": "0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-layout": "0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-react": "0.3.0-rc.2 || 0.3.0-rc.3 || 0.3.0-rc.4",
     "react": "^19.0.0"
   },
   "private": true,

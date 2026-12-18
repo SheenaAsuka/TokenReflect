@@ -27,10 +27,10 @@ const { releasedV4SessionFormatCodec: codec } = await fromHost('dsh-session-form
 const read = filename => JSON.parse(fs.readFileSync(filename, 'utf8'));
 const manifest = read(path.join(pluginDir, 'package.json'));
 const version = boot.getDshRuntimeVersion();
-const tested = ['0.3.0-rc.2', '0.3.0-rc.3'];
+const tested = ['0.3.0-rc.2', '0.3.0-rc.3', '0.3.0-rc.4'];
 assert.ok(tested.includes(version), 'Run against a tested DSH release');
 for (const v of tested) assert.equal(boot.evaluatePluginCompatibility(manifest, {}, v), undefined);
-for (const v of ['0.3.0-rc.1', '0.3.0-rc.4', '0.3.0']) {
+for (const v of ['0.3.0-rc.1', '0.3.0-rc.5', '0.3.0']) {
   assert.equal(boot.evaluatePluginCompatibility(manifest, {}, v)?.requirements['engines.dsh'], manifest.engines.dsh);
 }
 for (const [name, range] of Object.entries(manifest.peerDependencies)) {
