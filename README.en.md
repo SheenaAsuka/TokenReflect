@@ -8,9 +8,9 @@
 
 <p align="center"><a href="https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip"><strong>Download beta.2</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip"><strong>Download development ZIP (main)</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2">Release notes</a> · <a href="README-zh.md">Developer guide (中文)</a> · <a href="https://github.com/SheenaAsuka/TokenReflect/issues">Report an issue</a></p>
 
-**Using DSH rc.4 or a later 0.3.x build?** [Download the development ZIP](https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip), extract it and select `TokenReflect-main` in **插件 → 添加插件** (Plugins → Add plugin). Release beta.2 supports only rc.2 and rc.3.
+**Using DSH 0.3.0-rc.4 or 0.4.x?** [Download the development ZIP](https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip), extract it and select `TokenReflect-main` in **插件 → 添加插件** (Plugins → Add plugin). Release beta.2 supports only 0.3.0-rc.2 and 0.3.0-rc.3.
 
-The development build declares `>=0.3.0-rc.2 <0.4.0-0`. We tested rc.2, rc.3 and rc.4 on Windows. Later 0.3.x builds can pass the version check without a manifest edit. Host API changes may still require a plugin update. The range excludes 0.4.0 and its prereleases.
+The development build declares `>=0.3.0-rc.2 <0.5.0-0`. We tested DSH 0.3.0-rc.2, rc.3, rc.4 and 0.4.0-rc.1 on Windows. Later 0.3.x and 0.4.x builds can pass the version check without a manifest edit. Host API changes may still require a plugin update. The range excludes 0.5.0 and its prereleases.
 
 ## When did usage peak today?
 
@@ -27,7 +27,7 @@ Open **用量总览** (Overview) and select **今天** (Today). In this example,
 | Download | Folder to select in DSH | What you get |
 | --- | --- | --- |
 | [Release beta.2](https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip) | `package` | For DSH Desktop rc.2 and rc.3 on Windows. The [release page](https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2) includes a TGZ and SHA-256 checksums. |
-| [Development build (main)](https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip) | `TokenReflect-main` | Tested on Windows with DSH Desktop rc.2, rc.3 and rc.4. Includes live usage updates, model detection and optional price sync. |
+| [Development build (main)](https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip) | `TokenReflect-main` | Tested on Windows with DSH Desktop 0.3.0-rc.2, rc.3, rc.4 and 0.4.0-rc.1. Includes live usage updates, model detection and optional price sync. |
 
 1. Extract the ZIP to a new folder you can keep in place. In **插件 → 添加插件** (Plugins → Add plugin), paste the full path to the folder in the table. It must directly contain `package.json`, `cordis.patch.yml`, `lib` and `locale`. Both builds run without compilation or an API key.
 2. Check the package name `dsh-token-reflect`. Both builds share a plugin ID and local rate settings. Disable the previous copy before switching. Restart DSH if prompted and open **TokenReflect** in the sidebar.

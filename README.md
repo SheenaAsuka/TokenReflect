@@ -8,9 +8,9 @@
 
 <p align="center"><a href="https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip"><strong>下载 beta.2 安装包</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip"><strong>下载开发版 ZIP（main）</strong></a> · <a href="https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2">发布说明</a> · <a href="README-zh.md">使用与开发指南</a> · <a href="https://github.com/SheenaAsuka/TokenReflect/issues">反馈问题</a></p>
 
-**使用 DSH rc.4 或后续 0.3.x 版本？** 请[下载开发版 ZIP](https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip)，解压后在「插件 → 添加插件」中选择 `TokenReflect-main` 目录。已发布的 beta.2 仅支持 rc.2 和 rc.3。
+**使用 DSH 0.3.0-rc.4 或 0.4.x？** 请[下载开发版 ZIP](https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip)，解压后在「插件 → 添加插件」中选择 `TokenReflect-main` 目录。已发布的 beta.2 仅支持 0.3.0-rc.2 和 0.3.0-rc.3。
 
-开发版的 DSH 版本范围为 `>=0.3.0-rc.2 <0.4.0-0`。已在 Windows 的 rc.2、rc.3 和 rc.4 验证。后续 0.3.x 版本可通过版本检查，实际功能取决于宿主接口。0.4.0 起（含预览版）需重新验证。
+开发版的 DSH 版本范围为 `>=0.3.0-rc.2 <0.5.0-0`。已在 Windows 上验证 DSH 0.3.0-rc.2、rc.3、rc.4 和 0.4.0-rc.1。后续 0.3.x 和 0.4.x 版本可通过版本检查，实际功能取决于宿主接口。0.5.0 起（含预览版）需重新验证。
 
 ## 今天哪个小时用得最多？
 
@@ -27,7 +27,7 @@
 | 下载 | 解压后在 DSH 中选择 | 适用场景 |
 | --- | --- | --- |
 | [已发布版 beta.2](https://github.com/SheenaAsuka/TokenReflect/releases/download/v0.1.0-beta.2/dsh-token-reflect-0.1.0-beta.2.zip) | `package` | 适用于 Windows 桌面版 DSH rc.2 和 rc.3。[发布页](https://github.com/SheenaAsuka/TokenReflect/releases/tag/v0.1.0-beta.2)提供 TGZ 和 SHA-256 校验文件。 |
-| [开发版 main](https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip) | `TokenReflect-main` | 已在 Windows 桌面版 DSH rc.2、rc.3 和 rc.4 验证。支持用量自动刷新、模型识别和官方参考价同步。 |
+| [开发版 main](https://github.com/SheenaAsuka/TokenReflect/archive/refs/heads/main.zip) | `TokenReflect-main` | 已在 Windows 桌面版 DSH 0.3.0-rc.2、rc.3、rc.4 和 0.4.0-rc.1 验证。支持用量自动刷新、模型识别和官方参考价同步。 |
 
 1. 解压到一个可以长期保留的新目录。打开 DSH 的「插件 → 添加插件」，粘贴上表所列文件夹的完整路径。该目录下应直接包含 `package.json`、`cordis.patch.yml`、`lib` 和 `locale`。两版都无需编译或填写 API 密钥。
 2. 核对包名 `dsh-token-reflect`。两版共用插件 ID 和本地费率设置，切换时先停用旧版，避免同时启用。按提示重启 DSH，从侧栏打开 **TokenReflect**。
