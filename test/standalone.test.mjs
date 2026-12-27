@@ -33,11 +33,11 @@ assert.equal(boot.evaluatePluginCompatibility(manifest), undefined,
   'DSH ' + version + ' is outside ' + manifest.engines.dsh);
 const accepted = [
   '0.3.0-rc.2', '0.3.0-rc.3', '0.3.0-rc.4', '0.3.0-rc.5',
-  '0.3.0-rc.12', '0.3.0', '0.3.1-rc.1', '0.3.1', '0.3.99+test',
+  '0.3.0-rc.12', '0.3.0', '0.3.1-rc.1', '0.3.1', '0.3.99+test', '0.4.0-rc.1', '0.4.0-rc.2', '0.4.0', '0.4.1',
 ];
 const excluded = [
-  '0.2.99', '0.3.0-beta.9', '0.3.0-rc.1', '0.4.0-0',
-  '0.4.0-alpha.1', '0.4.0-rc.1', '0.4.0', '1.0.0',
+  '0.2.99', '0.3.0-beta.9', '0.3.0-rc.1', '0.5.0-0',
+  '0.5.0-alpha.1', '0.5.0-rc.1', '0.5.0', '1.0.0',
 ];
 // Match both engines.dsh and the peer-only fallback. The upper bound must
 // exclude the first 0.4 prerelease even with includePrerelease enabled.
